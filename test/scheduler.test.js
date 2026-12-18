@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const S = require('../scheduler.js');
+const S = require('../js/scheduler.js');
 
 const team = ['Andi', 'Budi', 'Citra', 'Dewi', 'Eko', 'Fajar', 'Gita', 'Hadi'];
 
@@ -59,4 +59,15 @@ test('CSV berisi header dan satu baris per karyawan', () => {
   const lines = S.toCSV(sch).split('\n');
   assert.strictEqual(lines.length, team.length + 1);
   assert.ok(lines[0].startsWith('Nama,2026-01-05'));
+});
+
+test('data/db.json valid dan bisa dipakai untuk membuat jadwal', () => {
+  const db = require('../data/db.json');
+  assert.ok(Array.isArray(db.employees) && db.employees.length > 0);
+  assert.deepStrictEqual(db.shifts.map((s) => s.code), ['P', 'S', 'M', 'L']);
+  const ids = new Set(db.employees.map((e) => e.id));
+  assert.strictEqual(ids.size, db.employees.length, 'id karyawan harus unik');
+  db.leaves.forEach((l) => assert.ok(ids.has(l.employeeId), 'cuti merujuk karyawan yang tidak ada'));
+  const sch = S.generate({ ...db.settings, employees: db.employees.map((e) => e.name) });
+  assert.deepStrictEqual(S.validate(sch), []);
 });

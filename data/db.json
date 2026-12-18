@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "settings": {
+    "startDate": "2026-12-21",
+    "days": 14,
+    "need": { "P": 2, "S": 2, "M": 1 },
+    "maxConsecutiveWork": 6,
+    "maxConsecutiveNight": 3
+  },
+  "shifts": [
+    { "code": "P", "name": "Pagi", "start": "07:00", "end": "15:00" },
+    { "code": "S", "name": "Siang", "start": "15:00", "end": "23:00" },
+    { "code": "M", "name": "Malam", "start": "23:00", "end": "07:00" },
+    { "code": "L", "name": "Libur", "start": "", "end": "" }
+  ],
+  "employees": [
+    { "id": 1, "name": "Andi", "position": "Operator" },
+    { "id": 2, "name": "Budi", "position": "Operator" },
+    { "id": 3, "name": "Citra", "position": "Operator" },
+    { "id": 4, "name": "Dewi", "position": "Operator" },
+    { "id": 5, "name": "Eko", "position": "Teknisi" },
+    { "id": 6, "name": "Fajar", "position": "Teknisi" },
+    { "id": 7, "name": "Gita", "position": "Supervisor" },
+    { "id": 8, "name": "Hadi", "position": "Supervisor" }
+  ],
+  "leaves": [
+    { "employeeId": 1, "date": "2026-12-25", "note": "Cuti Natal" }
+  ],
+  "schedule": null
+}
