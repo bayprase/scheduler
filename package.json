@@ -1,0 +1,10 @@
+{
+  "name": "scheduler",
+  "version": "1.0.0",
+  "description": "Penjadwal shift pagi, siang, dan malam",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "license": "MIT"
+}

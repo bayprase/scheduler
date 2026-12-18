@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scheduler Shift Pagi, Siang, Malam</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Scheduler Shift</h1>
+    <p class="legend">
+      <span class="cell P">P</span> Pagi 07:00–15:00
+      <span class="cell S">S</span> Siang 15:00–23:00
+      <span class="cell M">M</span> Malam 23:00–07:00
+      <span class="cell L">L</span> Libur
+    </p>
+  </header>
+
+  <main>
+    <form id="settings" class="panel">
+      <label>Karyawan (satu nama per baris)
+        <textarea id="employees" rows="8"></textarea>
+      </label>
+      <div class="row">
+        <label>Tanggal mulai <input type="date" id="startDate" required></label>
+        <label>Jumlah hari <input type="number" id="days" min="1" max="62" value="7"></label>
+      </div>
+      <fieldset>
+        <legend>Orang per shift per hari</legend>
+        <div class="row">
+          <label>Pagi <input type="number" id="needP" min="0" value="2"></label>
+          <label>Siang <input type="number" id="needS" min="0" value="2"></label>
+          <label>Malam <input type="number" id="needM" min="0" value="1"></label>
+        </div>
+      </fieldset>
+      <div class="row">
+        <label>Maks kerja beruntun <input type="number" id="maxWork" min="1" value="6"></label>
+        <label>Maks malam beruntun <input type="number" id="maxNight" min="1" value="3"></label>
+      </div>
+      <label>Cuti / tidak bisa (format: <code>Nama: 2026-01-06, 2026-01-07</code>)
+        <textarea id="unavailable" rows="3" placeholder="Andi: 2026-01-06"></textarea>
+      </label>
+      <div class="buttons">
+        <button type="submit">Buat jadwal</button>
+        <button type="button" id="reshuffle">Acak ulang</button>
+      </div>
+    </form>
+
+    <section class="panel" id="result" hidden>
+      <div class="toolbar">
+        <span>Klik sel untuk mengganti shift (P → S → M → L).</span>
+        <span class="spacer"></span>
+        <button type="button" id="exportCsv">Unduh CSV</button>
+        <button type="button" id="print">Cetak</button>
+      </div>
+      <div class="table-wrap"><table id="table"></table></div>
+      <div id="issues"></div>
+    </section>
+  </main>
+
+  <script src="scheduler.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
