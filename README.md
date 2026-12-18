@@ -1,6 +1,8 @@
 # Scheduler Shift Pagi, Siang, Malam
 
-Aplikasi web sederhana (tanpa server, tanpa build) untuk membuat jadwal shift karyawan.
+Aplikasi web statis untuk membuat jadwal shift karyawan, dibuat dengan **HTML**, **Tailwind CSS**, dan **vanilla JavaScript**. Datanya disimpan di file JSON (`data/db.json`).
+
+**Demo:** https://bayprase.github.io/scheduler/
 
 | Kode | Shift | Jam |
 |------|-------|-----|
@@ -11,28 +13,65 @@ Aplikasi web sederhana (tanpa server, tanpa build) untuk membuat jadwal shift ka
 
 ![Tampilan](docs/screenshot.png)
 
-## Cara pakai
+## Fitur
 
-1. Buka `index.html` di browser (cukup klik dua kali file-nya).
-2. Isi nama karyawan, tanggal mulai, jumlah hari, dan kebutuhan orang per shift.
-3. Klik **Buat jadwal**. Klik **Acak ulang** untuk variasi lain.
-4. Klik sel di tabel untuk mengubah shift secara manual. Pelanggaran aturan langsung ditandai merah.
-5. **Unduh CSV** untuk dibuka di Excel/Google Sheets, atau **Cetak**.
+- Kelola karyawan (nama, jabatan) dan cuti langsung dari halaman.
+- Atur tanggal mulai, jumlah hari (maks 62), dan jumlah orang per shift.
+- Jadwal dibuat otomatis dengan aturan:
+  - tidak boleh **Siang → Pagi**, **Malam → Pagi**, atau **Malam → Siang** di hari berikutnya (istirahat cukup);
+  - maksimal hari kerja beruntun (default 6) dan shift malam beruntun (default 3);
+  - tanggal cuti dihormati;
+  - beban kerja dan shift malam dibagi serata mungkin.
+- Klik sel untuk mengganti shift secara manual; pelanggaran aturan ditandai merah.
+- Unduh CSV (Excel / Google Sheets) dan cetak.
 
-Data tersimpan otomatis di browser (localStorage).
+## Database JSON
 
-## Aturan yang dipakai
+`data/db.json` adalah data awal aplikasi:
 
-- Setiap shift terisi sesuai jumlah orang yang dibutuhkan.
-- Istirahat cukup: tidak boleh **Siang → Pagi**, **Malam → Pagi**, atau **Malam → Siang** di hari berikutnya.
-- Maksimal hari kerja berturut-turut (default 6) dan shift malam berturut-turut (default 3).
-- Tanggal cuti per karyawan dihormati.
-- Beban kerja dan jumlah shift malam dibagi serata mungkin.
+```json
+{
+  "settings":  { "startDate": "2026-12-21", "days": 14, "need": { "P": 2, "S": 2, "M": 1 }, ... },
+  "shifts":    [ { "code": "P", "name": "Pagi", "start": "07:00", "end": "15:00" }, ... ],
+  "employees": [ { "id": 1, "name": "Andi", "position": "Operator" }, ... ],
+  "leaves":    [ { "employeeId": 1, "date": "2026-12-25", "note": "Cuti Natal" } ],
+  "schedule":  null
+}
+```
 
-Kalau karyawan tidak cukup untuk memenuhi aturan, aplikasi menampilkan shift mana yang kekurangan orang.
+Karena situsnya statis (GitHub Pages), browser tidak bisa menulis langsung ke file tersebut. Alurnya:
+
+1. Saat dibuka pertama kali, aplikasi membaca `data/db.json`.
+2. Setiap perubahan disimpan otomatis di browser (localStorage).
+3. Klik **Ekspor db.json** untuk mengunduh data terbaru, lalu ganti `data/db.json` di repo dan commit supaya jadi data bersama.
+4. **Impor JSON** memuat file db.json lain; **Reset data** kembali ke isi `data/db.json`.
+
+## Menjalankan di komputer
+
+Karena data dibaca dengan `fetch`, buka lewat server lokal (bukan klik dua kali file):
+
+```bash
+npm install
+npm start          # http://localhost:3000
+```
+
+Kalau mengubah kelas Tailwind di `index.html` atau `js/`, build ulang CSS:
+
+```bash
+npm run build      # sekali
+npm run dev        # otomatis saat file berubah
+```
+
+Tes otomatis: `npm test` (Node 18+).
 
 ## Struktur
 
-- `scheduler.js` — logika penjadwalan (bisa dipakai di browser maupun Node).
-- `app.js`, `index.html`, `style.css` — antarmuka.
-- `test/` — tes otomatis, jalankan dengan `npm test` (Node 18+).
+```
+index.html              halaman (kelas Tailwind)
+src/input.css           sumber Tailwind
+assets/css/style.css    hasil build Tailwind (di-commit agar bisa langsung dipakai GitHub Pages)
+js/scheduler.js         logika penjadwalan (browser & Node)
+js/app.js               antarmuka
+data/db.json            database JSON
+test/                   tes otomatis
+```

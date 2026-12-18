@@ -4,7 +4,14 @@
   "description": "Penjadwal shift pagi, siang, dan malam",
   "private": true,
   "scripts": {
+    "build": "tailwindcss -i src/input.css -o assets/css/style.css --minify",
+    "dev": "tailwindcss -i src/input.css -o assets/css/style.css --watch",
+    "start": "npx --yes serve -l 3000 .",
     "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
   },
   "license": "MIT"
 }
